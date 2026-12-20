@@ -377,6 +377,17 @@ document.getElementById('saveProjectBtn').addEventListener('click', () => {
   showToast('Saved editable .atlas.json project file.');
 });
 
+document.getElementById('shareLinkBtn').addEventListener('click', async () => {
+  const url = `${location.origin}/studio?seed=${encodeURIComponent(world.seed)}&template=${encodeURIComponent(world.template || 'continent')}&theme=${encodeURIComponent(opts.themeId)}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast('Copied shareable map link! Send it to your co-author or D&D party.');
+  } catch {
+    prompt('Copy your shareable AtlasForge map link:', url);
+  }
+  track('share_link_copied', { theme: opts.themeId, template: world.template });
+});
+
 document.getElementById('importInput').addEventListener('change', async (e) => {
   const file = e.target.files?.[0];
   if (!file) return;

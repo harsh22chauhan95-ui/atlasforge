@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f1812"/>
+      <stop offset="100%" stop-color="#0f0c09"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5d896"/>
+      <stop offset="100%" stop-color="#c99848"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="14" fill="none" stroke="#d6ab62" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="40" y="40" width="1120" height="550" rx="10" fill="none" stroke="#d6ab62" stroke-opacity="0.2" stroke-width="1"/>
+  <!-- Stylized parchment continent badge -->
+  <g transform="translate(830 150)" opacity="0.9">
+    <rect x="0" y="0" width="280" height="330" rx="10" fill="#efe3c6" stroke="#382718" stroke-width="4"/>
+    <rect x="14" y="14" width="252" height="302" fill="none" stroke="#382718" stroke-width="1.5"/>
+    <path d="M58 140 Q90 80 155 92 Q210 102 222 162 Q204 218 148 242 Q92 252 62 198 Z" fill="#d9c39b" stroke="#382718" stroke-width="3"/>
+    <path d="M110 150 L125 122 L140 150 M135 162 L152 132 L169 162" fill="none" stroke="#382718" stroke-width="2.5"/>
+    <circle cx="118" cy="196" r="5" fill="#382718"/>
+    <circle cx="182" cy="176" r="5" fill="#382718"/>
+    <text x="140" y="62" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle" fill="#24170c">AETHELGARD</text>
+    <text x="140" y="286" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#5e442c">300 DPI · KDP &amp; SVG</text>
+  </g>
+  <text x="90" y="160" font-family="Georgia, serif" font-size="22" letter-spacing="5" fill="#d6ab62">✦ ATLASFORGE</text>
+  <text x="90" y="255" font-family="Georgia, serif" font-size="60" font-weight="700" fill="#f4ead5">Book-Ready</text>
+  <text x="90" y="325" font-family="Georgia, serif" font-size="60" font-weight="700" fill="url(#gold)">Fantasy Maps</text>
+  <text x="90" y="388" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#f4ead5">in 10 Seconds.</text>
+  <text x="90" y="458" font-family="Arial, sans-serif" font-size="22" fill="#b7a88e">Procedural worlds &amp; Azgaar import → KDP B&amp;W Ink, Parchment, SVG</text>
+  <rect x="90" y="492" width="330" height="52" rx="8" fill="#d6ab62"/>
+  <text x="255" y="525" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#16100a">Try Free · $19 Commercial Pass</text>
+</svg>
