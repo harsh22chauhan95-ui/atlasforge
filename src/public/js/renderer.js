@@ -547,32 +547,46 @@ function drawFrameAndCartouche(ctx, w, h, pad, world, theme, options) {
     ctx.restore();
   }
 
-  // Scale bar (bottom right inside frame)
+  // Scale bar (bottom right inside frame — properly padded, zero clipping)
   if (options.showScale) {
-    const sbW = w * 0.145;
-    const sbH = Math.max(4, h * 0.0065);
-    const sx = w - inner - sbW - w * 0.025;
-    const sy = h - inner - h * 0.042;
+    const sbW = w * 0.155;
+    const sbH = Math.max(4, h * 0.0068);
+    const fs = Math.round(clamp(w * 0.0086, 8, 22));
+    const boxPadX = Math.max(14, w * 0.014);
+    const boxPadTop = fs * 1.65;
+    const boxPadBot = fs * 1.45;
+    const boxW = sbW + boxPadX * 2;
+    const boxH = boxPadTop + sbH + boxPadBot;
+    const bx = w - inner - boxW - w * 0.018;
+    const by = h - inner - boxH - h * 0.016;
+    const sx = bx + boxPadX;
+    const sy = by + boxPadTop;
+
     ctx.save();
     ctx.fillStyle = theme.cartoucheBg;
-    ctx.globalAlpha = 0.86;
-    ctx.fillRect(sx - 10, sy - sbH * 3.8, sbW + 20, sbH * 6.5);
+    ctx.globalAlpha = 0.90;
+    ctx.fillRect(bx, by, boxW, boxH);
     ctx.globalAlpha = 1;
     ctx.strokeStyle = theme.cartoucheStroke;
     ctx.lineWidth = Math.max(0.8, w * 0.001);
-    ctx.strokeRect(sx - 10, sy - sbH * 3.8, sbW + 20, sbH * 6.5);
+    ctx.strokeRect(bx, by, boxW, boxH);
     for (let i = 0; i < 4; i++) {
       ctx.fillStyle = i % 2 === 0 ? theme.frameStroke : theme.cartoucheBg;
       ctx.fillRect(sx + (i * sbW) / 4, sy, sbW / 4, sbH);
     }
     ctx.strokeRect(sx, sy, sbW, sbH);
     ctx.fillStyle = theme.titleText;
-    ctx.font = `600 ${Math.round(clamp(w * 0.0085, 8, 22))}px ${theme.labelFont}`;
+    ctx.font = `600 ${fs}px ${theme.labelFont}`;
+    ctx.textBaseline = 'bottom';
     ctx.textAlign = 'center';
-    ctx.fillText('0', sx, sy - sbH * 1.4);
-    ctx.fillText('100', sx + sbW * 0.25, sy - sbH * 1.4);
-    ctx.fillText('200', sx + sbW * 0.5, sy - sbH * 1.4);
-    ctx.fillText('400 LEAGUES', sx + sbW * 0.90, sy - sbH * 1.4);
+    ctx.fillText('0', sx, sy - Math.max(3, sbH * 0.5));
+    ctx.fillText('100', sx + sbW * 0.25, sy - Math.max(3, sbH * 0.5));
+    ctx.fillText('200', sx + sbW * 0.5, sy - Math.max(3, sbH * 0.5));
+    ctx.fillText('400', sx + sbW, sy - Math.max(3, sbH * 0.5));
+    ctx.textBaseline = 'top';
+    ctx.font = `600 ${Math.max(7, Math.round(fs * 0.82))}px ${theme.labelFont}`;
+    ctx.fillStyle = theme.subtitleText;
+    ctx.fillText('LEAGUES', sx + sbW / 2, sy + sbH + Math.max(3, sbH * 0.45));
     ctx.restore();
   }
 
@@ -604,21 +618,29 @@ function drawWatermark(ctx, w, h, theme) {
   }
   ctx.restore();
 
-  // Bottom pill badge
-  const pillW = Math.min(w * 0.54, 520);
-  const pillH = Math.max(26, h * 0.042);
-  const px = (w - pillW) / 2;
-  const py = h - pillH - h * 0.012;
+  // Bottom pill badge — dynamically sized to exact measured text & placed cleanly inside frame
+  const pad = Math.round(Math.min(w, h) * 0.028);
+  const inner = pad + Math.round(pad * 0.24);
+  const label = 'WATERMARKED PREVIEW · $19 PASS UNLOCKS 4K PNG, KDP B&W & SVG';
+  const fontPx = Math.round(clamp(w * 0.0095, 10, 22));
   ctx.save();
-  ctx.fillStyle = 'rgba(24, 18, 12, 0.86)';
+  ctx.font = `700 ${fontPx}px Arial, sans-serif`;
+  const textW = ctx.measureText(label).width;
+  const pillH = Math.round(fontPx * 2.35);
+  const pillW = Math.min(w - inner * 2 - 40, textW + fontPx * 2.6);
+  const px = (w - pillW) / 2;
+  const py = h - inner - pillH - Math.round(h * 0.016);
+  ctx.fillStyle = 'rgba(20, 15, 10, 0.92)';
+  ctx.strokeStyle = 'rgba(214, 171, 98, 0.72)';
+  ctx.lineWidth = Math.max(1, w * 0.001);
   ctx.beginPath();
   ctx.roundRect(px, py, pillW, pillH, pillH / 2);
   ctx.fill();
+  ctx.stroke();
   ctx.fillStyle = '#f3d9a4';
-  ctx.font = `600 ${Math.round(pillH * 0.42)}px Arial, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('WATERMARKED PREVIEW · $19 PASS UNLOCKS 4K PNG, KDP B&W & SVG', w / 2, py + pillH / 2 + 1);
+  ctx.fillText(label, w / 2, py + pillH / 2, pillW - fontPx * 1.4);
   ctx.restore();
 }
 

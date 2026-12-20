@@ -156,7 +156,7 @@ export const THEMES = {
     cityText: '#f4e8cf',
     cityHalo: 'rgba(22, 18, 16, 0.90)',
     cityInk: '#e0bc7b',
-    seaText: 'rgba(204, 172, 118, 0.46)',
+    seaText: 'rgba(224, 194, 140, 0.65)',
     gridStroke: 'rgba(204, 172, 118, 0.08)',
     rhumbStroke: 'rgba(204, 172, 118, 0.11)',
     frameBg: '#1a1615',
