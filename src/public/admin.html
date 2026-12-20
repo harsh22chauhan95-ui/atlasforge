@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AtlasForge Founder Console</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/"><span class="brand-mark">✦</span><span>ATLASFORGE ADMIN</span></a>
+    <div class="nav-links"><a href="/studio">Studio</a><a href="/">Landing</a></div>
+  </nav>
+
+  <main class="container" style="padding:36px 24px 60px;">
+    <div class="card" style="max-width:480px;margin:0 auto 24px;">
+      <h3 style="margin-bottom:10px;">Founder Login</h3>
+      <form id="authForm" style="display:flex;gap:8px;">
+        <input class="input" id="tokenInput" type="password" placeholder="ADMIN_TOKEN" required />
+        <button class="btn btn-primary btn-sm" type="submit">Load</button>
+      </form>
+      <div id="authMsg" style="margin-top:8px;font-size:0.84rem;color:var(--danger);"></div>
+    </div>
+
+    <div id="dash" style="display:none;gap:20px;">
+      <div class="grid-3">
+        <div class="card">
+          <div class="panel-label">10-Day $100 Sprint</div>
+          <div style="font-family:var(--font-display);font-size:2.2rem;margin:6px 0;" id="revVal">$0</div>
+          <div style="height:10px;border-radius:99px;background:#120e0b;border:1px solid var(--border);overflow:hidden;">
+            <div id="revBar" style="height:100%;width:0%;background:linear-gradient(90deg,#dfb870,#7eb885);"></div>
+          </div>
+          <div id="revPct" style="font-size:0.8rem;color:var(--muted);margin-top:6px;">0% of $100 goal</div>
+        </div>
+        <div class="card">
+          <div class="panel-label">Book Passes Sold</div>
+          <div style="font-family:var(--font-display);font-size:2.2rem;margin:6px 0;" id="salesVal">0</div>
+          <div style="font-size:0.82rem;color:var(--muted);">6 sales × $19 = $114</div>
+        </div>
+        <div class="card">
+          <div class="panel-label">Waitlist / Pass Requests</div>
+          <div style="font-family:var(--font-display);font-size:2.2rem;margin:6px 0;" id="waitVal">0</div>
+          <div style="font-size:0.82rem;color:var(--muted);">Warm leads to reply to today</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Mint Manual License Key (DM / Ko-fi / UPI / PayPal Sale)</h3>
+        <form id="mintForm" style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;">
+          <div><label class="field-label">Buyer Email</label><input class="input" id="mintEmail" type="email" placeholder="author@example.com" /></div>
+          <div><label class="field-label">Amount ($)</label><input class="input" id="mintAmount" type="number" value="19" step="1" /></div>
+          <div><label class="field-label">Source</label><input class="input" id="mintProvider" type="text" value="manual_dm" /></div>
+          <button class="btn btn-primary" type="submit">Generate Key</button>
+        </form>
+        <div id="mintOut" style="margin-top:10px;font-size:0.9rem;color:var(--gold-bright);font-family:monospace;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Waitlist &amp; Pass Requests</h3>
+          <div id="waitlistList" style="display:grid;gap:8px;font-size:0.84rem;margin-top:10px;"></div>
+        </div>
+        <div class="card">
+          <h3>Issued Licenses</h3>
+          <div id="licenseList" style="display:grid;gap:8px;font-size:0.84rem;margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Funnel Events</h3>
+        <div id="eventsList" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:0.82rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let token = sessionStorage.getItem('af_admin_token') || '';
+    const tokenInput = document.getElementById('tokenInput');
+    if (token) tokenInput.value = token;
+
+    function row(parent, htmlParts) {
+      const div = document.createElement('div');
+      div.style.cssText = 'padding:8px 10px;background:#14100d;border:1px solid rgba(214,171,98,0.16);border-radius:7px;';
+      for (const [tag, text, style] of htmlParts) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        if (style) el.style.cssText = style;
+        div.appendChild(el);
+      }
+      parent.appendChild(div);
+    }
+
+    async function load() {
+      const msg = document.getElementById('authMsg');
+      msg.textContent = '';
+      const res = await fetch('/api/admin/summary', { headers: { 'X-Admin-Token': token } });
+      const data = await res.json();
+      if (!res.ok) {
+        msg.textContent = data.error || 'Unauthorized';
+        return;
+      }
+      sessionStorage.setItem('af_admin_token', token);
+      document.getElementById('dash').style.display = 'grid';
+      document.getElementById('revVal').textContent = `$${data.revenueUsd}`;
+      document.getElementById('revBar').style.width = `${data.goalProgressPct}%`;
+      document.getElementById('revPct').textContent = `${data.goalProgressPct}% of $${data.goalUsd} goal`;
+      document.getElementById('salesVal').textContent = data.salesCount;
+      document.getElementById('waitVal').textContent = data.waitlistCount;
+
+      const wl = document.getElementById('waitlistList');
+      wl.innerHTML = '';
+      if (!data.waitlist.length) wl.textContent = 'No leads yet.';
+      for (const w of data.waitlist) {
+        row(wl, [
+          ['strong', w.email, 'display:block;color:var(--ivory);'],
+          ['span', `${w.role} · ${w.source} · ${w.created_at.slice(0, 10)}`, 'display:block;color:var(--muted);font-size:0.78rem;'],
+          ['span', w.note || '', 'display:block;color:var(--gold-bright);font-size:0.78rem;'],
+        ]);
+      }
+
+      const ll = document.getElementById('licenseList');
+      ll.innerHTML = '';
+      if (!data.licenses.length) ll.textContent = 'No licenses issued yet.';
+      for (const l of data.licenses) {
+        row(ll, [
+          ['strong', `${l.license_key} ($${l.amount_usd})`, 'display:block;color:var(--gold-bright);font-family:monospace;'],
+          ['span', `${l.email || 'no email'} · ${l.provider} · ${l.activations}/${l.max_activations} uses`, 'display:block;color:var(--muted);font-size:0.78rem;'],
+        ]);
+      }
+
+      const ev = document.getElementById('eventsList');
+      ev.innerHTML = '';
+      for (const e of data.eventCounts) {
+        const pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.textContent = `${e.event_name}: ${e.count}`;
+        ev.appendChild(pill);
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      token = tokenInput.value.trim();
+      load();
+    });
+
+    document.getElementById('mintForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const out = document.getElementById('mintOut');
+      const res = await fetch('/api/admin/keys', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token },
+        body: JSON.stringify({
+          email: document.getElementById('mintEmail').value.trim(),
+          amountUsd: Number(document.getElementById('mintAmount').value) || 19,
+          provider: document.getElementById('mintProvider').value.trim() || 'manual',
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { out.textContent = data.error || 'Error'; return; }
+      out.textContent = `Issued Key: ${data.license.license_key} (send this to buyer!)`;
+      load();
+    });
+
+    if (token) load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: atlasforge
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3090"
+      - key: PRICE_USD
+        value: "19"
+      - key: REGULAR_PRICE_USD
+        value: "39"
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: CHECKOUT_URL
+        value: ""
+      - key: BASE_URL
+        value: ""

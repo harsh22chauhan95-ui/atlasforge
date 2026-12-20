@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AtlasForge — Book-Ready Fantasy Map Studio for Authors &amp; DMs</title>
+  <meta name="description" content="Turn any generated world or Azgaar .json/.map file into a 300 DPI KDP-ready black & white interior map, Tolkien parchment poster, or grimdark promo map in 10 seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/">
+      <span class="brand-mark">✦</span>
+      <span>ATLASFORGE</span>
+    </a>
+    <div class="nav-links">
+      <a class="hide-sm" href="#how">How It Works</a>
+      <a class="hide-sm" href="#pricing">Pricing</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="/studio">Open Free Studio →</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">✦ Instant Book-Grade Cartography · Built for KDP &amp; TTRPG</span>
+      <h1>Turn a rough fantasy map into a <span>published book atlas</span> in 10 seconds.</h1>
+      <p class="hero-sub">
+        Skip the $300 freelance cartographer and hours of manual painting. Generate a living realm—or import your Azgaar <code>.json</code> / <code>.map</code>—and export <strong>300 DPI B&amp;W KDP interiors</strong>, aged parchment spreads, or vector SVGs with full commercial rights.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="/studio">Launch Map Studio (Free) →</a>
+        <button class="btn btn-lg" id="regenDemoBtn" type="button">🎲 Roll Another World</button>
+      </div>
+      <div class="hero-note">No account needed to try · Drag the slider below to compare Raw GIS vs. AtlasForge</div>
+
+      <div class="compare-wrap">
+        <div class="compare-stage" id="compareStage">
+          <canvas id="beforeCanvas" width="1200" height="800"></canvas>
+          <div class="compare-after-clip" id="afterClip">
+            <canvas id="afterCanvas" width="1200" height="800"></canvas>
+          </div>
+          <div class="compare-handle" id="compareHandle">
+            <div class="compare-knob">↔</div>
+          </div>
+          <span class="compare-badge left">Before · Raw Flat GIS</span>
+          <span class="compare-badge right" id="afterThemeBadge">After · Tolkien Parchment</span>
+        </div>
+        <div class="compare-controls">
+          <div class="theme-pills" id="landingThemePills">
+            <button class="theme-pill active" data-theme="parchment" type="button">Tolkien Parchment</button>
+            <button class="theme-pill" data-theme="kdp-bw" type="button">KDP Crisp B&amp;W Ink</button>
+            <button class="theme-pill" data-theme="grimdark" type="button">Grimdark Obsidian</button>
+            <button class="theme-pill" data-theme="nautical" type="button">Royal Nautical</button>
+          </div>
+          <a class="btn btn-sm btn-primary" id="openThisWorldBtn" href="/studio">Edit This World in Studio →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <h2 class="section-title">Why Authors &amp; DMs Switch to AtlasForge</h2>
+      <p class="section-sub">Free generators look like GIS spreadsheets. Painting apps eat your weekend. AtlasForge bridges both in one click.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Instant World or Azgaar Import</h3>
+          <p>Roll continents, twin realms, archipelagos, or highland empires in under a second—or drop in your existing Azgaar <code>.json</code> / <code>.map</code> file to keep your real cities and kingdoms.</p>
+        </div>
+        <div class="card">
+          <h3>2. True 300 DPI KDP Print Mode</h3>
+          <p>Paperback interiors turn muddy when you print beige maps in grayscale. Our dedicated <strong>KDP Crisp B&amp;W Ink</strong> theme renders razor-sharp black linework on pure white paper.</p>
+        </div>
+        <div class="card">
+          <h3>3. One-Time Commercial License</h3>
+          <p>No recurring SaaS subscription traps. Pay once, download 4K PNG, KDP Portrait Spread, crisp Vector SVG, and a perpetual commercial license certificate for your books, games, or campaigns.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2 class="section-title">Simple One-Time Pricing</h2>
+      <p class="section-sub">Try the entire studio free. Only unlock when you actually love your map and want print-ready exports.</p>
+      <div class="grid-2" style="max-width:860px;margin:0 auto;">
+        <div class="pricing-card">
+          <div class="pill" style="width:fit-content;">Explorer</div>
+          <div class="price-row"><span class="price-num">$0</span><span class="hero-note">forever</span></div>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0;">Build, experiment, and preview before paying a cent.</p>
+          <ul class="feature-list">
+            <li>Unlimited world generation &amp; 5 landmass templates</li>
+            <li>Azgaar <code>.json</code> / <code>.map</code> import &amp; live editing</li>
+            <li>All 4 book-grade cartographic themes</li>
+            <li>Add, rename, move &amp; hide GM secret cities</li>
+            <li>1200px watermarked preview PNG downloads</li>
+          </ul>
+          <a class="btn" href="/studio">Try Free in Studio</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pill" style="width:fit-content;">Launch Founding Pass</div>
+          <div class="price-row">
+            <span class="price-num" id="priceNum">$19</span>
+            <span class="price-old" id="regularPriceNum">$39</span>
+            <span class="hero-note">one-time</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0;">Cheaper than a single Fiverr revision—yours forever.</p>
+          <ul class="feature-list">
+            <li><strong>Watermark-free 4K PNG</strong> (3600×2400 · 300 DPI @ 12"×8")</li>
+            <li><strong>KDP Paperback Portrait Export</strong> (1800×2700)</li>
+            <li><strong>True Vector SVG</strong> for designers &amp; posters</li>
+            <li><strong>Unlimited exports &amp; unlimited worlds</strong></li>
+            <li><strong>Commercial License Certificate</strong> (KDP, Royal Road, Steam, TTRPG)</li>
+          </ul>
+          <a class="btn btn-primary" id="heroCheckoutBtn" href="/studio?upgrade=1">Unlock Book-Map Pass ($19) →</a>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:700px;margin:34px auto 0;text-align:center;">
+        <h3 style="margin-bottom:6px;">Want a Free Custom B&amp;W Sample or Early-Bird Deal?</h3>
+        <p>Drop your email to lock in the <strong>$19 Founding Price</strong> before it rises to $39—or reply with your Azgaar map link and we'll send back a sample preview.</p>
+        <form class="waitlist-row" id="waitlistForm">
+          <input class="input" id="waitlistEmail" type="email" required placeholder="you@authorname.com" />
+          <select id="waitlistRole" style="max-width:155px;">
+            <option value="author">Indie Author</option>
+            <option value="dm">D&amp;D / TTRPG DM</option>
+            <option value="gamedev">Game Dev</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Lock $19</button>
+        </form>
+        <div id="waitlistMsg" style="margin-top:10px;font-size:0.86rem;color:var(--gold-bright);"></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" style="max-width:780px;margin:0 auto;">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h4>Can I sell books, games, or D&amp;D supplements with AtlasForge maps?</h4>
+        <p>Yes. The $19 Book-Map Pass includes a perpetual, royalty-free commercial license covering Amazon KDP, IngramSpark, Royal Road, Kickstarters, Steam/itch.io games, and posters—plus a downloadable certificate for your records.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Will my existing Azgaar Fantasy Map Generator world work?</h4>
+        <p>Yes—export your Azgaar map as JSON (Full or Minimal) or upload the <code>.map</code> project file directly inside the Studio to import your real kingdoms, cities, ports, and rivers into any AtlasForge theme.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is this really a one-time payment (no subscription)?</h4>
+        <p>100%. Everything renders right inside your browser—zero cloud GPU bills for us means we can sell it once for $19 instead of charging $12/month forever.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Why is the B&amp;W theme built separately from Parchment?</h4>
+        <p>When you upload a beige map to Amazon KDP black-and-white print, KDP prints muddy gray ink across the whole page. AtlasForge's KDP mode draws pure crisp black dip-pen linework on pure #FFFFFF paper.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    AtlasForge — Book-Grade Fantasy Map Studio · Built for indie authors, worldbuilders &amp; Game Masters · <a href="/studio">Open Studio</a>
+  </footer>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

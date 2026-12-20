@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AtlasForge Studio — Book-Grade Fantasy Map Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="studio-body">
+  <header class="studio-bar">
+    <div class="studio-bar-group">
+      <a class="brand" href="/">
+        <span class="brand-mark">✦</span>
+        <span>ATLASFORGE</span>
+      </a>
+      <span id="licenseBadge" class="hero-note" style="margin-left:8px;">Free Preview Mode</span>
+    </div>
+    <div class="studio-bar-group">
+      <button class="btn btn-sm" id="randomBtn" type="button">🎲 New World</button>
+      <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+        📂 Import Azgaar / Save
+        <input id="importInput" type="file" accept=".json,.map" hidden />
+      </label>
+      <button class="btn btn-sm btn-ghost" id="saveProjectBtn" type="button">💾 Save .json</button>
+      <button class="btn btn-sm btn-ghost" id="addCityModeBtn" type="button">📍 Add City</button>
+      <button class="btn btn-sm btn-primary" id="openExportBtn" type="button">⬇ Export &amp; Unlock</button>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <aside class="studio-side">
+      <div class="panel-group">
+        <div class="panel-label">World Identity</div>
+        <div>
+          <label class="field-label" for="titleInput">Map Title (Cartouche)</label>
+          <input class="input" id="titleInput" type="text" placeholder="The Realms of Aethelgard" />
+        </div>
+        <div>
+          <label class="field-label" for="subtitleInput">Subtitle</label>
+          <input class="input" id="subtitleInput" type="text" placeholder="A Cartographic Survey" />
+        </div>
+        <div>
+          <label class="field-label" for="authorInput">Author / Campaign Credit</label>
+          <input class="input" id="authorInput" type="text" placeholder="Book I — Maps by Your Name" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="field-label" for="seedInput">Seed</label>
+            <input class="input" id="seedInput" type="text" />
+          </div>
+          <div>
+            <label class="field-label" for="templateSelect">Geography</label>
+            <select id="templateSelect">
+              <option value="continent">Continent</option>
+              <option value="twin">Twin Realms</option>
+              <option value="archipelago">Archipelago</option>
+              <option value="ring">Ring Sea</option>
+              <option value="highland">Highland Empire</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-sm" id="applySeedBtn" type="button">Regenerate From Seed</button>
+      </div>
+
+      <div class="panel-group">
+        <div class="panel-label">Book Theme</div>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+
+      <div class="panel-group">
+        <div class="panel-label">Cartographic Layers</div>
+        <div class="toggle-grid">
+          <label class="toggle-item"><input type="checkbox" id="optMountains" checked /> Mountains</label>
+          <label class="toggle-item"><input type="checkbox" id="optForests" checked /> Forests</label>
+          <label class="toggle-item"><input type="checkbox" id="optRivers" checked /> Rivers</label>
+          <label class="toggle-item"><input type="checkbox" id="optRoads" checked /> Trade Roads</label>
+          <label class="toggle-item"><input type="checkbox" id="optBorders" checked /> Kingdoms</label>
+          <label class="toggle-item"><input type="checkbox" id="optLabels" checked /> Labels</label>
+          <label class="toggle-item"><input type="checkbox" id="optSeaLabels" checked /> Sea Names</label>
+          <label class="toggle-item"><input type="checkbox" id="optCompass" checked /> Compass</label>
+          <label class="toggle-item"><input type="checkbox" id="optShip" checked /> Ship Icon</label>
+          <label class="toggle-item"><input type="checkbox" id="optGrid" checked /> Lat/Lon Grid</label>
+          <label class="toggle-item"><input type="checkbox" id="optTitle" checked /> Cartouche</label>
+          <label class="toggle-item"><input type="checkbox" id="optScale" checked /> Scale Bar</label>
+        </div>
+        <label class="toggle-item" style="margin-top:4px;color:var(--gold-bright);">
+          <input type="checkbox" id="optSecrets" /> Show GM Secret / Spoiler Locations
+        </label>
+        <div>
+          <label class="field-label" for="mtnDensity">Mountain Density</label>
+          <input id="mtnDensity" type="range" min="0" max="1" step="0.1" value="1" style="width:100%;accent-color:var(--gold);" />
+        </div>
+        <div>
+          <label class="field-label" for="forestDensity">Forest Density</label>
+          <input id="forestDensity" type="range" min="0" max="1" step="0.1" value="1" style="width:100%;accent-color:var(--gold);" />
+        </div>
+      </div>
+
+      <div class="panel-group" id="cityInspector">
+        <div class="panel-label">Settlement Inspector</div>
+        <p style="margin:0;font-size:0.8rem;color:var(--muted);" id="cityHint">Click any settlement on the map to rename, move, mark as secret, or delete. Or click <strong>Add City</strong> above.</p>
+        <div id="cityForm" style="display:none;gap:8px;">
+          <div>
+            <label class="field-label" for="cityNameInput">Name</label>
+            <input class="input" id="cityNameInput" type="text" />
+          </div>
+          <div>
+            <label class="field-label" for="cityKindSelect">Type</label>
+            <select id="cityKindSelect">
+              <option value="capital">Capital (Double Ring)</option>
+              <option value="port">Port Harbor</option>
+              <option value="citadel">Citadel Fortress</option>
+              <option value="town">Town</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="cityNoteInput">Lore / GM Note</label>
+            <textarea id="cityNoteInput" rows="2"></textarea>
+          </div>
+          <label class="toggle-item">
+            <input type="checkbox" id="citySecretCheck" /> Secret GM-only location
+          </label>
+          <button class="btn btn-sm btn-ghost" id="deleteCityBtn" type="button" style="color:var(--danger);border-color:rgba(212,107,92,0.4);">Delete Settlement</button>
+        </div>
+      </div>
+
+      <div class="panel-group" style="border-bottom:none;">
+        <div class="panel-label">Import Source</div>
+        <p id="worldSourceInfo" style="margin:0;font-size:0.78rem;color:var(--muted);">Procedural world ready. Tip: export JSON from Azgaar to restyle your existing world!</p>
+      </div>
+    </aside>
+
+    <section class="studio-stage">
+      <div class="studio-canvas-wrap">
+        <canvas id="studioCanvas" width="1500" height="1000"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Export & Commercial Unlock Modal -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Export Your Map</h2>
+        <button class="close-btn" id="closeExportBtn" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="card" style="padding:14px 16px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:0.95rem;">Free Preview PNG (1200×800)</strong>
+            <div style="font-size:0.8rem;color:var(--muted);">Watermarked preview for drafts &amp; feedback.</div>
+          </div>
+          <button class="btn btn-sm" id="dlPreviewBtn" type="button">Download Free</button>
+        </div>
+      </div>
+
+      <div id="lockedBox" class="card" style="padding:18px;border-color:var(--gold-bright);background:linear-gradient(155deg,#251d14,#16120e);margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+          <h3 style="margin:0;font-family:var(--font-display);color:var(--gold-bright);">Commercial Book-Map Pass</h3>
+          <span><strong id="modalPrice" style="font-size:1.25rem;">$19</strong> <span id="modalRegular" style="text-decoration:line-through;color:var(--muted);font-size:0.85rem;">$39</span></span>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 12px;">
+          Unlocks watermark-free <strong>4K PNG (300 DPI @ 12"×8")</strong>, <strong>KDP Portrait Interior</strong>, <strong>Vector SVG</strong>, and a perpetual <strong>Commercial License Certificate</strong> forever.
+        </p>
+
+        <div id="checkoutActionArea" style="display:grid;gap:10px;"></div>
+
+        <div style="border-top:1px solid rgba(214,171,98,0.18);margin-top:14px;padding-top:12px;">
+          <label class="field-label" for="licenseKeyInput">Already purchased? Enter License Key</label>
+          <div style="display:flex;gap:8px;">
+            <input class="input" id="licenseKeyInput" type="text" placeholder="AF-XXXX-XXXX-XXXX" />
+            <button class="btn btn-sm btn-primary" id="verifyKeyBtn" type="button">Unlock</button>
+          </div>
+          <div id="licenseMsg" style="margin-top:6px;font-size:0.8rem;color:var(--gold-bright);"></div>
+        </div>
+      </div>
+
+      <div id="unlockedExports" style="display:none;gap:10px;">
+        <div class="badge-unlocked" style="width:fit-content;margin-bottom:4px;">✓ Commercial Book-Map Pass Active</div>
+        <button class="btn btn-primary" id="dl4kBtn" type="button">⬇ Download 4K Print PNG (3600×2400 · 300 DPI)</button>
+        <button class="btn" id="dlPortraitBtn" type="button">⬇ Download KDP Portrait Page (1800×2700)</button>
+        <button class="btn" id="dlSvgBtn" type="button">⬇ Download True Vector SVG</button>
+        <button class="btn btn-ghost" id="dlCertBtn" type="button">📜 Download Commercial License Certificate</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-toast" id="toast"></div>
+
+  <script type="module" src="/js/studio.js"></script>
+</body>
+</html>

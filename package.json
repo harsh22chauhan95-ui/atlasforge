@@ -1,0 +1,15 @@
+{
+  "name": "atlasforge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Book-grade fantasy map studio for indie authors and TTRPG Game Masters.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test": "node --test tests/atlasforge.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
