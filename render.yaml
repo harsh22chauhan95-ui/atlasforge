@@ -16,6 +16,10 @@ services:
       - key: WEBHOOK_SECRET
         generateValue: true
       - key: CHECKOUT_URL
-        value: ""
+        value: "https://harshchauhan3.gumroad.com/l/atlasforge"
       - key: BASE_URL
+        value: "https://atlasforge-teez.onrender.com"
+      - key: CONTACT_EMAIL
+        value: "office.harsh22chauhan@gmail.com"
+      - key: GUMROAD_PRODUCT_ID
         value: ""

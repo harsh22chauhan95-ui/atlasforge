@@ -105,6 +105,49 @@ function serveStatic(res, pathname) {
   });
 }
 
+async function verifyViaGumroad(licenseKey, increment = true) {
+  if (!config.gumroadProductId) return null;
+  try {
+    const body = new URLSearchParams({
+      product_id: config.gumroadProductId,
+      license_key: String(licenseKey || '').trim(),
+      increment_uses_count: increment ? 'true' : 'false',
+    });
+    const resp = await fetch('https://api.gumroad.com/v2/licenses/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body,
+    });
+    const data = await resp.json();
+    if (!data?.success || !data?.purchase) {
+      return { valid: false, reason: data?.message || 'License key not recognized.' };
+    }
+    if (data.purchase.refunded || data.purchase.chargebacked) {
+      return { valid: false, reason: 'This purchase was refunded or disputed.' };
+    }
+    // Mirror into local SQLite so /admin tracks sales & counts toward $100 goal
+    createLicense({
+      email: data.purchase.email || '',
+      amountUsd: Number(data.purchase.price || 1900) / 100 || config.priceUsd,
+      provider: 'gumroad',
+      orderId: String(data.purchase.sale_id || data.purchase.order_number || licenseKey),
+      customKey: String(licenseKey).trim().toUpperCase(),
+      maxActivations: 10,
+    });
+    return {
+      valid: true,
+      licenseKey: String(licenseKey).trim().toUpperCase(),
+      email: data.purchase.email || '',
+      plan: 'book_pass_19',
+      activations: Number(data.uses || 1),
+      maxActivations: 10,
+      provider: 'gumroad',
+    };
+  } catch {
+    return null;
+  }
+}
+
 export function createServer() {
   getDb();
 
@@ -150,9 +193,15 @@ export function createServer() {
       if (req.method === 'POST' && pathname === '/api/license/verify') {
         const raw = await readBody(req);
         const body = raw ? JSON.parse(raw) : {};
-        const result = verifyLicenseKey(body.licenseKey || body.key, { increment: body.increment !== false });
+        const keyInput = body.licenseKey || body.key;
+        const inc = body.increment !== false;
+        let result = verifyLicenseKey(keyInput, { increment: inc });
+        if (!result.valid && config.gumroadProductId && String(keyInput || '').trim().length >= 8) {
+          const gumroadRes = await verifyViaGumroad(keyInput, inc);
+          if (gumroadRes) result = gumroadRes;
+        }
         if (result.valid) {
-          trackEvent('license_activated', { plan: result.plan });
+          trackEvent('license_activated', { plan: result.plan, provider: result.provider || 'local' });
           return sendJson(res, 200, { ok: true, ...result });
         }
         return sendJson(res, 404, { ok: false, ...result });

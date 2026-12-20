@@ -4,7 +4,7 @@
 > **Rule:** **Never pitch text alone.** Always post a **Before (raw GIS) vs. After (KDP B&W / Parchment)** screenshot or a 10-second screen recording flipping between themes.
 
 ## Pre-Flight (30 Minutes — Once)
-1. Deploy live (`DEPLOY.md`) → replace `LIVE_URL` below with your Render HTTPS URL.
+1. Deploy live (`DEPLOY.md`) → replace `https://atlasforge-teez.onrender.com` below with your Render HTTPS URL.
 2. Create a **\$19 one-time digital product** on **Polar.sh / Dodo Payments / Gumroad** named `AtlasForge Commercial Book-Map Pass`.
 3. Paste its link into Render env var `CHECKOUT_URL`.
 4. Take **3 screenshots** from your live `/studio`:
@@ -22,7 +22,7 @@
 >
 > One thing that always annoyed me when looking at indie fantasy front-matter maps: free generators look like technical GIS diagrams, and beige parchment maps print muddy gray on Amazon KDP paperbacks.
 >
-> So I built **AtlasForge** (`LIVE_URL`):
+> So I built **AtlasForge** (`https://atlasforge-teez.onrender.com`):
 > - Generates a full continent/archipelago with hand-inked mountains, forests, rivers & cartouche in 1 click (or import your Azgaar `.json`/`.map` file).
 > - Includes a **pure B&W KDP ink mode** (#111 ink on #FFF paper, zero muddy gray wash).
 > - Free to use & download preview PNGs with no account. (There's an optional \$19 one-time commercial pass if you want watermark-free 4K 300 DPI / KDP portrait / vector SVG + license cert.)
@@ -34,7 +34,7 @@
 ## Day 2 — `r/litrpg`, `r/ProgressionFantasy` & Royal Road Discords
 Attach `grimdark.png` + `kdp-bw.png`.
 
-> **Hook:** "Launching a Royal Road serial or KU fantasy book and don't want to spend \$250 on a map yet? Drop your world name/cities here—I'll run 3 people a free preview map in AtlasForge (or play with it yourself at `LIVE_URL`)."
+> **Hook:** "Launching a Royal Road serial or KU fantasy book and don't want to spend \$250 on a map yet? Drop your world name/cities here—I'll run 3 people a free preview map in AtlasForge (or play with it yourself at `https://atlasforge-teez.onrender.com`)."
 
 *(Reply to every comment with their custom map screenshot + link → highest conversion move in indie publishing!)*
 
@@ -45,7 +45,7 @@ Attach `before-after.png` (side-by-side slider!).
 
 > **Title:** Turned a flat geometric fantasy map into a hand-inked Tolkien parchment / nautical atlas in 1 click
 >
-> Free browser tool I've been building (`LIVE_URL`). Works with random seeds *or* imports your Azgaar `.json`/`.map` files to keep your kingdoms & settlements. Includes a toggle for **secret GM-only locations** so you can export a clean Player Map vs. GM Map. Free preview downloads, optional one-time \$19 pass for 4K print / SVG.
+> Free browser tool I've been building (`https://atlasforge-teez.onrender.com`). Works with random seeds *or* imports your Azgaar `.json`/`.map` files to keep your kingdoms & settlements. Includes a toggle for **secret GM-only locations** so you can export a clean Player Map vs. GM Map. Free preview downloads, optional one-time \$19 pass for 4K print / SVG.
 
 ---
 
@@ -56,7 +56,7 @@ Search Reddit / X for **recent** (past 30 days) posts matching:
 - `"how to make a map for my book"`
 
 Leave a **genuinely helpful** reply (no spam!):
-> "If you already have your world in Azgaar, try exporting it as JSON and dropping it into AtlasForge (`LIVE_URL`)—it restyles it into crisp black-on-white KDP print ink or aged parchment in one click. Free to test with no signup."
+> "If you already have your world in Azgaar, try exporting it as JSON and dropping it into AtlasForge (`https://atlasforge-teez.onrender.com`)—it restyles it into crisp black-on-white KDP print ink or aged parchment in one click. Free to test with no signup."
 
 ---
 

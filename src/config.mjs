@@ -18,15 +18,17 @@ export const config = {
   publicDir: path.join(__dirname, 'public'),
   priceUsd: Number(process.env.PRICE_USD || 19),
   regularPriceUsd: Number(process.env.REGULAR_PRICE_USD || 39),
-  // Set CHECKOUT_URL to your Dodo Payments / Lemon Squeezy / Polar / Gumroad / Razorpay link.
-  checkoutUrl: (process.env.CHECKOUT_URL || '').trim(),
+  // Set CHECKOUT_URL to override the live Gumroad/MoR checkout link.
+  checkoutUrl: (process.env.CHECKOUT_URL || 'https://harshchauhan3.gumroad.com/l/atlasforge').trim(),
+  // Optional: set GUMROAD_PRODUCT_ID on server to auto-verify native Gumroad license keys.
+  gumroadProductId: (process.env.GUMROAD_PRODUCT_ID || '').trim(),
   // Secret token for /admin.html and /api/admin/* endpoints.
   adminToken: (process.env.ADMIN_TOKEN || 'atlasforge-dev-admin').trim(),
   // Optional HMAC secret for automated webhook license key minting.
   webhookSecret: (process.env.WEBHOOK_SECRET || '').trim(),
   // Master demo/review bypass key (leave empty in production unless testing).
   demoLicenseKey: (process.env.DEMO_LICENSE_KEY || '').trim(),
-  contactEmail: (process.env.CONTACT_EMAIL || 'hello@atlasforge.app').trim(),
+  contactEmail: (process.env.CONTACT_EMAIL || 'office.harsh22chauhan@gmail.com').trim(),
 };
 
 export function generateLicenseKey() {
