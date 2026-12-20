@@ -73,6 +73,8 @@ a:hover { text-decoration: underline; }
 }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--ivory); text-decoration: none; }
+.nav-links a.btn-primary { color: #16100a; font-weight: 700; }
+.nav-links a.btn-primary:hover { color: #0f0a06; }
 
 /* Buttons */
 .btn {
@@ -126,14 +128,14 @@ a:hover { text-decoration: underline; }
 .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .hero {
   text-align: center;
-  padding: 56px 0 36px;
+  padding: 32px 0 28px;
 }
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  font-size: clamp(1.95rem, 4vw, 3.2rem);
   line-height: 1.12;
-  margin: 18px auto 16px;
-  max-width: 900px;
+  margin: 14px auto 12px;
+  max-width: 980px;
   letter-spacing: 0.02em;
 }
 .hero h1 span {
@@ -142,17 +144,17 @@ a:hover { text-decoration: underline; }
   -webkit-text-fill-color: transparent;
 }
 .hero-sub {
-  max-width: 660px;
-  margin: 0 auto 28px;
+  max-width: 680px;
+  margin: 0 auto 20px;
   color: var(--muted);
-  font-size: 1.08rem;
+  font-size: 1.02rem;
 }
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .hero-note { color: var(--muted); font-size: 0.84rem; }
 
@@ -232,8 +234,8 @@ a:hover { text-decoration: underline; }
   color: var(--ivory);
   pointer-events: none;
 }
-.compare-badge.left { left: 14px; color: #cbd5e1; border-color: rgba(255,255,255,0.22); }
-.compare-badge.right { right: 14px; color: var(--gold-bright); }
+.compare-badge.left { left: 26px; top: 26px; color: #cbd5e1; border-color: rgba(255,255,255,0.22); }
+.compare-badge.right { right: 26px; top: 26px; color: var(--gold-bright); }
 
 .compare-controls {
   display: flex;

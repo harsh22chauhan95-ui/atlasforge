@@ -846,7 +846,7 @@ export function renderMap(canvas, world, userOpts = {}) {
     ctx.textBaseline = 'middle';
     for (const k of world.kingdoms) {
       const kx = ox + k.x * mw;
-      const ky = oy + k.y * mh - h * 0.045;
+      const ky = oy + k.y * mh - h * 0.062;
       const label = k.name.toUpperCase();
       ctx.lineWidth = Math.max(2.5, kSize * 0.22);
       ctx.strokeStyle = theme.cityHalo;
