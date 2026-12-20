@@ -24,7 +24,7 @@
 >
 > So I built **AtlasForge** (`https://atlasforge-teez.onrender.com`):
 > - Generates a full continent/archipelago with hand-inked mountains, forests, rivers & cartouche in 1 click (or import your Azgaar `.json`/`.map` file).
-> - Includes a **pure B&W KDP ink mode** (#111 ink on #FFF paper, zero muddy gray wash).
+> - Includes a **pure B&W KDP ink mode** (#111 ink on #FFF paper, zero muddy gray wash) + **KDP 2-Page Spine Gutter Safe-Zone guide** (so cities/labels don't vanish into the paperback binding!).
 > - Free to use & download preview PNGs with no account. (There's an optional \$19 one-time commercial pass if you want watermark-free 4K 300 DPI / KDP portrait / vector SVG + license cert.)
 >
 > Would genuinely love brutal feedback from fantasy authors—what feature would make you actually put one of these in your book?

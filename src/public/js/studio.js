@@ -41,6 +41,7 @@ const opts = {
   showTitle: true,
   showScale: true,
   showSecrets: false,
+  showGutter: false,
   mountainDensity: 1.0,
   forestDensity: 1.0,
 };
@@ -326,6 +327,7 @@ const toggleMap = {
   optTitle: 'showTitle',
   optScale: 'showScale',
   optSecrets: 'showSecrets',
+  optGutter: 'showGutter',
 };
 for (const [elId, key] of Object.entries(toggleMap)) {
   document.getElementById(elId).addEventListener('change', (e) => {
@@ -420,7 +422,7 @@ function renderExportCanvas(w, h, watermark) {
   const off = document.createElement('canvas');
   off.width = w;
   off.height = h;
-  renderMap(off, world, { ...opts, watermark });
+  renderMap(off, world, { ...opts, showGutter: false, watermark });
   return off;
 }
 

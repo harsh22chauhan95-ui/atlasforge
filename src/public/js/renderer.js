@@ -972,6 +972,36 @@ export function renderMap(canvas, world, userOpts = {}) {
   // 16. Ornate engraved double border, title cartouche & scale bar
   drawFrameAndCartouche(ctx, w, h, pad, world, theme, options);
 
+  // 16b. Optional KDP 2-Page Spread Gutter Safe-Zone Guide (preview aid — never printed on export)
+  if (options.showGutter) {
+    const gw = Math.round(w * 0.055); // ~0.55"–0.65" center binding fold on a 12" spread
+    const gx = Math.round((w - gw) / 2);
+    ctx.save();
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    ctx.fillRect(gx, 0, gw, h);
+    ctx.strokeStyle = 'rgba(59, 130, 246, 0.85)';
+    ctx.lineWidth = Math.max(1.5, w * 0.0014);
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.moveTo(gx, 0); ctx.lineTo(gx, h);
+    ctx.moveTo(gx + gw, 0); ctx.lineTo(gx + gw, h);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.88)';
+    ctx.lineWidth = Math.max(1.5, w * 0.0012);
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+    ctx.fillRect(w / 2 - 118, inner + 10, 236, 26);
+    ctx.fillStyle = '#bfdbfe';
+    ctx.font = '700 11px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('KDP SPINE GUTTER SAFE ZONE', w / 2, inner + 23);
+    ctx.restore();
+  }
+
   // 17. Free preview watermark
   if (options.watermark) {
     drawWatermark(ctx, w, h, theme);
